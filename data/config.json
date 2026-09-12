@@ -1,0 +1,18 @@
+{
+  "min_payout": 0.0,
+  "sources": {
+    "reddit": {
+      "url": "https://www.reddit.com/r/beermoney+WorkOnline+slavelabour/new/.rss?limit=30",
+      "type": "rss"
+    },
+    "gnews": {
+      "url": "https://news.google.com/rss/search?q=paid+studies+OR+microtasks+OR+%22user+testing%22+OR+beermoney&hl=en-US&gl=US&ceid=US:en",
+      "type": "rss"
+    }
+  },
+  "hook": {
+    "enabled": false,
+    "kind": "discord",
+    "webhook_url": ""
+  }
+}

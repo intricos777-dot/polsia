@@ -1,0 +1,58 @@
+# Polsia Portfolio — Default Configuration
+
+business:
+  name: "Polsia Portfolio"
+  description: "AI-powered automated income generation portfolio"
+  owner_email: "intricos777@gmail.com"
+
+# ─── Tool Schedules (cron-style, local time) ────────────────────────
+schedules:
+  aggregator: "0 8 * * *"     # daily 8am — scan for paid tasks
+  content:    "0 9 * * *"     # daily 9am — generate content drafts
+  dealfinder: "0 10 * * *"    # daily 10am — scan for deals
+  payouts:    "0 18 * * *"    # daily 6pm — batch PayPal payouts
+
+# ─── Aggregator (Seeker's Lens) ─────────────────────────────────────
+aggregator:
+  min_payout: 0.50            # minimum payout threshold ($)
+  sources:
+    reddit:
+      url: "https://www.reddit.com/r/beermoney+WorkOnline+slavelabour/new/.rss?limit=30"
+    gnews:
+      url: "https://news.google.com/rss/search?q=paid+studies+OR+microtasks+OR+%22user+testing%22+OR+beermoney&hl=en-US&gl=US&ceid=US:en"
+  hook:
+    enabled: false            # set true + webhook_url for Discord/Slack
+    kind: "discord"
+    webhook_url: ""
+
+# ─── Content Generator (Quill of Mercury) ───────────────────────────
+content:
+  default_length: 600
+  default_tone: "friendly"
+  output_dir: "output"
+  modes:
+    article: true
+    product: true
+    caption: true
+
+# ─── Deal Finder (Dowsing Rod) ──────────────────────────────────────
+dealfinder:
+  ebay_api_key: ""            # get free key at https://developer.ebay.com
+  default_resale_margin: 35   # target % margin
+  check_sold_prices: true
+
+# ─── PayPal Payouts ─────────────────────────────────────────────────
+payouts:
+  paypal:
+    client_id: ""             # PayPal REST API Client ID
+    client_secret: ""         # PayPal REST API Secret
+    mode: "sandbox"           # "sandbox" or "live"
+    recipient_email: "intricos777@gmail.com"
+    min_payout: 1.00          # minimum balance before payout
+    fee_reserve: 0.50         # hold back for PayPal fees
+  ledger_file: "data/ledger.json"
+
+# ─── Logging ────────────────────────────────────────────────────────
+logging:
+  level: "INFO"
+  file: "logs/polsia.log"

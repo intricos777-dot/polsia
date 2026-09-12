@@ -1,0 +1,5 @@
+click>=8.1.0
+rich>=13.7.0
+PyYAML>=6.0
+requests>=2.31.0
+feedparser>=6.0.10
