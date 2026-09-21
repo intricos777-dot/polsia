@@ -69,12 +69,39 @@ def _import_payouts():
 
 
 def load_config():
-    """Load YAML config or return defaults."""
+    """Load YAML config or return defaults, with env-var overlay for secrets."""
+    import os
     import yaml
     if CONFIG_FILE.exists():
         with open(CONFIG_FILE) as f:
-            return yaml.safe_load(f) or {}
-    return {}
+            cfg = yaml.safe_load(f) or {}
+    else:
+        cfg = {}
+
+    # Secrets live in .env (git-ignored), never in config.yaml
+    # Load .env first (simple KEY=VALUE parser, no dependency needed)
+    env_file = BASE_DIR / ".env"
+    if env_file.exists():
+        with open(env_file) as f:
+            for line in f:
+                line = line.strip()
+                if line and not line.startswith("#") and "=" in line:
+                    k, _, v = line.partition("=")
+                    os.environ.setdefault(k.strip(), v.strip())
+
+    env_overlay = {
+        "client_id": os.environ.get("PAYPAL_CLIENT_ID", ""),
+        "client_secret": os.environ.get("PAYPAL_CLIENT_SECRET", ""),
+        "mode": os.environ.get("PAYPAL_MODE", ""),
+        "recipient_email": os.environ.get("PAYPAL_RECIPIENT", ""),
+    }
+    if any(env_overlay.values()):
+        paypal = cfg.setdefault("payouts", {}).setdefault("paypal", {})
+        for key, val in env_overlay.items():
+            if val:
+                paypal[key] = val
+
+    return cfg
 
 
 def ensure_dirs():

@@ -1,0 +1,11 @@
+# Polsia Portfolio — gitignore
+.env
+.env.*
+config/config.local.yaml
+data/ledger.json
+logs/
+output/
+__pycache__/
+*.pyc
+.venv/
+*.rollback-*
