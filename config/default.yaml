@@ -3,7 +3,7 @@
 business:
   name: "Polsia Portfolio"
   description: "AI-powered automated income generation portfolio"
-  owner_email: "intricos777@gmail.com"
+  owner_email: "REPLACE_ME@example.com"
 
 # ─── Tool Schedules (cron-style, local time) ────────────────────────
 schedules:
@@ -44,10 +44,10 @@ dealfinder:
 # ─── PayPal Payouts ─────────────────────────────────────────────────
 payouts:
   paypal:
-    client_id: ""             # PayPal REST API Client ID
-    client_secret: ""         # PayPal REST API Secret
+    client_id: ""             # PayPal REST API Client ID (set via .env, PAYPAL_CLIENT_ID)
+    client_secret: ""         # PayPal REST API Secret (set via .env, PAYPAL_CLIENT_SECRET)
     mode: "sandbox"           # "sandbox" or "live"
-    recipient_email: "intricos777@gmail.com"
+    recipient_email: "REPLACE_ME@example.com"
     min_payout: 1.00          # minimum balance before payout
     fee_reserve: 0.50         # hold back for PayPal fees
   ledger_file: "data/ledger.json"

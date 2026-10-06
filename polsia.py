@@ -32,6 +32,7 @@ from rich.layout import Layout
 from rich.live import Live
 from rich.panel import Panel
 from rich.table import Table
+from rich.text import Text
 
 BASE_DIR = Path(__file__).parent.resolve()
 DATA_DIR = BASE_DIR / "data"
@@ -141,10 +142,11 @@ def init():
 
 # ─── Run individual tools ────────────────────────────────────────────
 @cli.command()
-@click.argument("tool", type=click.Choice(["aggregator", "content", "dealfinder", "all"]))
+@click.argument("tool", type=click.Choice(["aggregator", "content", "dealfinder", "payouts", "all"]))
 @click.option("--daemon", is_flag=True, help="Run continuously")
 @click.option("--once", is_flag=True, help="Run once and exit (default)")
-def run(tool, daemon, once):
+@click.option("--dry-run", is_flag=True, help="For tool=payouts: simulate without sending money")
+def run(tool, daemon, once, dry_run):
     """Run one or all income tools."""
     cfg = load_config()
 
@@ -154,8 +156,25 @@ def run(tool, daemon, once):
         _run_content(cfg)
     elif tool == "dealfinder":
         _run_dealfinder(cfg)
+    elif tool == "payouts":
+        # 'run payouts' must never move money; the explicit payouts group is
+        # the only path to a real transfer.
+        console.print("[yellow]'run payouts' is disabled — it will never send money.[/yellow]")
+        console.print("Use: polsia.py payouts status   (read-only)")
+        console.print("     polsia.py payouts run --dry-run  (simulate)")
     elif tool == "all":
         _run_all(cfg, daemon)
+
+
+@cli.command("start")
+@click.option("--daemon", is_flag=True, help="Run continuously (loop until Ctrl+C)")
+def start(daemon):
+    """Start the portfolio. Without --daemon, runs one pass of all tools."""
+    cfg = load_config()
+    if daemon:
+        _run_all(cfg, daemon=True)
+    else:
+        _run_all(cfg, daemon=False)
 
 
 def _run_aggregator(cfg):
@@ -280,7 +299,7 @@ def payouts_run(dry_run):
         return
 
     try:
-        result = pt.PayoutProcessor(paypal_cfg).payout(balance - fee_reserve, ledger)
+        result = pt.PayPalPayoutProcessor(paypal_cfg).payout(balance - fee_reserve, ledger)
         console.print(f"[green]✓ Payout sent: {result}[/green]")
         _log_run("payouts", "success", {"amount": balance - fee_reserve})
     except Exception as e:
