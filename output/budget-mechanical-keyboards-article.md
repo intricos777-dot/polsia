@@ -1,3 +1,4 @@
+<!-- Watermark: Living_Sin (intricos777-dot) + AI agents (Hermes, Lia, opencode) - collaborative work -->
 # From Zero to Budget Mechanical Keyboards — A Practical Roadmap
 
 > _Tone: practical | Est. read: 3 min | Generated 2026-09-08 by the Quill of Mercury ☿_

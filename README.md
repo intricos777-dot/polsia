@@ -1,3 +1,4 @@
+<!-- Watermark: Living_Sin (intricos777-dot) + AI agents (Hermes, Lia, opencode) - collaborative work -->
 # Polsia Portfolio — AI-Powered Income Automation
 
 Consolidated business portfolio running all AI income tools daily,
